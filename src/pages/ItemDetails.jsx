@@ -20,7 +20,10 @@ const ItemDetails = () => {
         setItem(res.data);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        setItem(null);
+        setLoading(false);
+      });
   }, [nftId]);
 
   return (
