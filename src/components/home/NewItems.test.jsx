@@ -6,6 +6,8 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import axios from "axios";
 import NewItems from "./NewItems";
+import CountdownTimer from "./CountdownTimer";
+import SkeletonCard from "./SkeletonCard";
 
 vi.mock("axios", () => ({ default: { get: vi.fn() } }));
 vi.mock("react-alice-carousel", async () => {
@@ -47,6 +49,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
 });
 
 test("normal: an item from the API renders its links, price, likes and countdown", async () => {
@@ -109,4 +112,20 @@ test("broken countdown: an unreadable expiry date renders no NaN countdown", asy
 
   expect(await screen.findByText("Sunset #1")).toBeInTheDocument();
   expect(document.querySelector(".de_countdown")).toBeNull();
+});
+
+test("medium fix: CountdownTimer is a standalone component that formats time left", () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
+
+  render(<CountdownTimer expiryDate="2026-01-01T01:02:03Z" />);
+
+  expect(document.querySelector(".de_countdown").textContent).toBe("01h 02m 03s");
+});
+
+test("medium fix: SkeletonCard is a standalone component that renders a placeholder card", () => {
+  const { container } = render(<SkeletonCard />);
+
+  expect(container.querySelector(".nft__item")).toBeInTheDocument();
+  expect(container.querySelectorAll(".nft__item > div")).toHaveLength(4);
 });

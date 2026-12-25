@@ -3,50 +3,8 @@ import { Link } from "react-router-dom";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
 import axios from "axios";
-
-const CountdownTimer = ({ expiryDate }) => {
-  const calcTimeLeft = () => {
-    const diff = new Date(expiryDate) - new Date();
-    if (!Number.isFinite(diff) || diff <= 0) return null;
-    return {
-      h: Math.floor((diff / 3600000) % 24),
-      m: Math.floor((diff / 60000) % 60),
-      s: Math.floor((diff / 1000) % 60),
-    };
-  };
-
-  const [timeLeft, setTimeLeft] = useState(calcTimeLeft());
-
-  useEffect(() => {
-    const timer = setInterval(() => setTimeLeft(calcTimeLeft()), 1000); // eslint-disable-line react-hooks/exhaustive-deps
-    return () => clearInterval(timer);
-  }, [expiryDate]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!timeLeft) return null;
-  return (
-    <div className="de_countdown">
-      {String(timeLeft.h).padStart(2, "0")}h{" "}
-      {String(timeLeft.m).padStart(2, "0")}m{" "}
-      {String(timeLeft.s).padStart(2, "0")}s
-    </div>
-  );
-};
-
-const SkeletonCard = () => (
-  <div className="nft__item">
-    <div className="author_list_pp">
-      <div style={{ width: 50, height: 50, borderRadius: "50%", background: "#ddd" }} />
-    </div>
-    <div style={{ width: 80, height: 20, background: "#ddd", borderRadius: 4, margin: "10px 0" }} />
-    <div className="nft__item_wrap">
-      <div style={{ width: "100%", height: 200, background: "#ddd", borderRadius: 8 }} />
-    </div>
-    <div className="nft__item_info">
-      <div style={{ width: 120, height: 16, background: "#ddd", borderRadius: 4, marginBottom: 8 }} />
-      <div style={{ width: 70, height: 14, background: "#ddd", borderRadius: 4 }} />
-    </div>
-  </div>
-);
+import CountdownTimer from "./CountdownTimer";
+import SkeletonCard from "./SkeletonCard";
 
 const responsive = {
   0: { items: 1 },
