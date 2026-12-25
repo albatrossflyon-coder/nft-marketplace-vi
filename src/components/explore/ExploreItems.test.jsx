@@ -9,7 +9,7 @@ vi.mock("axios", () => ({
 
 import React from "react";
 import axios from "axios";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ExploreItems from "./ExploreItems";
 
@@ -56,4 +56,29 @@ test("shows both items when the server answers with a list", async () => {
     expect(document.querySelectorAll(".d-item")).toHaveLength(2);
   });
   expect(screen.getByRole("combobox")).toBeInTheDocument();
+});
+
+test("a rejected explore request shows an error and Try again loads the items", async () => {
+  const item = {
+    id: "nft-1",
+    title: "Retry NFT",
+    authorId: "author-1",
+    authorName: "Artist",
+    authorImage: "author.png",
+    nftId: "nft-1",
+    nftImage: "nft.png",
+    price: 1,
+    likes: 2,
+  };
+  axios.get
+    .mockRejectedValueOnce(new Error("network down"))
+    .mockResolvedValueOnce({ data: [item] });
+
+  renderExploreItems();
+
+  expect(await screen.findByText(/could not load items/i)).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+
+  expect(await screen.findByText("Retry NFT")).toBeInTheDocument();
 });

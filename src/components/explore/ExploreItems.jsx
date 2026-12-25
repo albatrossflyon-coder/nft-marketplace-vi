@@ -53,9 +53,12 @@ const ExploreItems = () => {
   const [visible, setVisible] = useState(8);
   const [filter, setFilter] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     setLoading(true);
+    setError(false);
     const url = filter
       ? `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filter}`
       : `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore`;
@@ -67,8 +70,11 @@ const ExploreItems = () => {
         setVisible(8);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
-  }, [filter]);
+      .catch(() => {
+        setError(true);
+        setLoading(false);
+      });
+  }, [filter, retry]);
 
   const displayed = allItems.slice(0, visible);
 
@@ -86,6 +92,13 @@ const ExploreItems = () => {
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
+
+      {error && (
+        <div>
+          <p>Could not load items.</p>
+          <button onClick={() => setRetry((attempt) => attempt + 1)}>Try again</button>
+        </div>
+      )}
 
       {loading
         ? new Array(8).fill(0).map((_, i) => <SkeletonCard key={i} />)
