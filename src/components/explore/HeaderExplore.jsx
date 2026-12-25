@@ -13,6 +13,7 @@ const HeaderExplore = () => {
         >
           <div className="col text-center">
             <input
+              aria-label="Search items"
               className="form-control"
               id="name_1"
               name="name_1"
