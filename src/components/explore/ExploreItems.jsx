@@ -63,7 +63,7 @@ const ExploreItems = () => {
     axios
       .get(url)
       .then((res) => {
-        setAllItems(res.data);
+        setAllItems(Array.isArray(res.data) ? res.data : []);
         setVisible(8);
         setLoading(false);
       })
