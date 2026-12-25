@@ -8,7 +8,7 @@
     "@testing-library/user-event": "^13.5.0",
     "ajv": "^8.20.0",
     "aos": "^2.3.4",
-    "axios": "^1.15.1",
+    "axios": "^1.22.1",
     "firebase": "^9.8.4",
     "react": "^18.0.0",
     "react-alice-carousel": "^2.9.1",
@@ -47,5 +47,33 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "@babel/core": "^7.29.1",
+    "@babel/traverse": "^7.23.2",
+    "@babel/plugin-transform-modules-systemjs": "^7.29.1",
+    "@babel/helpers": "^7.29.1",
+    "@babel/runtime": "^7.29.1",
+    "@babel/runtime-corejs3": "^7.29.1",
+    "webpack": "^5.104.1",
+    "websocket-driver": "^0.8.3",
+    "@grpc/grpc-js": "^1.14.0",
+    "async": "^2.6.4",
+    "ws": "^7.5.14",
+    "tough-cookie": "^4.1.3",
+    "word-wrap": "^1.2.4",
+    "@protobufjs/utf8": "^1.1.1",
+    "protobufjs": "^7.6.6",
+    "shell-quote": "^1.11.0",
+    "source-map-js": "1.3.0",
+    "tmp": "0.2.7",
+    "nth-check": "^2.0.1",
+    "postcss": "^8.5.23",
+    "serialize-javascript": "^7.1.3",
+    "brace-expansion@^1": "^1.1.20",
+    "domutils": "^4.1.0",
+    "svgo": "^2.8.4",
+    "webpack-dev-middleware": "^7.4.6",
+    "css-what": "^8.0.0"
   }
 }
