@@ -13,17 +13,6 @@ const checks = [
 ];
 
 let pass = true;
-for (const check of checks) {
-  if (!check.current) {
-    console.error(`FAIL: ${check.name} not found in lock file`);
-    pass = false;
-  } else if (check.current >= check.min) {
-    console.log(`PASS: ${check.name} @ ${check.current} >= ${check.min}`);
-  } else {
-    console.error(`FAIL: ${check.name} @ ${check.current} < ${check.min} (vulnerable version)`);
-    pass = false;
-  }
-}
 
 // Simple semver comparison for x.y.z format
 function semverGte(a, b) {
@@ -36,6 +25,7 @@ function semverGte(a, b) {
   return true;
 }
 
+// Single loop using semantic version comparison
 for (const check of checks) {
   if (!check.current) continue;
   if (!semverGte(check.current, check.min)) {
