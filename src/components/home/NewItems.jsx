@@ -7,7 +7,7 @@ import axios from "axios";
 const CountdownTimer = ({ expiryDate }) => {
   const calcTimeLeft = () => {
     const diff = new Date(expiryDate) - new Date();
-    if (diff <= 0) return null;
+    if (!Number.isFinite(diff) || diff <= 0) return null;
     return {
       h: Math.floor((diff / 3600000) % 24),
       m: Math.floor((diff / 60000) % 60),
