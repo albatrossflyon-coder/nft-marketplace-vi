@@ -1,20 +1,22 @@
 // Proof for CARD 1584: every route in the app draws on React 18 +
 // react-router-dom 7 without throwing, and npm test exits instead of
-// entering CRA watch mode.
-//
-// Plain functions, not jest.fn(): CRA's resetMocks:true wipes jest mock
-// implementations before each test.
-jest.mock("axios", () => ({
-  get: () => new Promise(() => {}),
+// entering watch mode.
+import { vi } from "vitest";
+
+vi.mock("axios", () => ({
+  default: {
+    get: () => new Promise(() => {}),
+  },
 }));
-jest.mock("react-alice-carousel", () => ({
+vi.mock("react-alice-carousel", () => ({
   __esModule: true,
   default: () => null,
 }));
-jest.mock("aos", () => ({ init: () => {} }));
+vi.mock("aos", () => ({ init: () => {} }));
 
 import React from "react";
 import { render, cleanup, waitFor } from "@testing-library/react";
+import packageJson from "../package.json";
 import App from "./App";
 
 const ROUTES = ["/", "/explore", "/author", "/item-details"];
@@ -37,6 +39,5 @@ test.each(ROUTES)("App draws route %s without an error", async (path) => {
 });
 
 test("npm test is configured to run once and exit", () => {
-  const { scripts } = require("../package.json");
-  expect(scripts.test).toMatch(/--watchAll=false/);
+  expect(packageJson.scripts.test).toBe("vitest run");
 });

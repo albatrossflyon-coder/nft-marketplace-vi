@@ -1,18 +1,17 @@
-// Proof for CARD 1628: a moduleNameMapper pattern with a wildcard must
-// substitute the captured path ("$1"). Without it, a deep import resolves to
-// a literal, non-existent file such as react-router-dom/dist/.js.
-const { jest: jestConfig } = require("../package.json");
+// Proof for CARD 1640: Vite resolves the react-router deep import that
+// needed a Jest moduleNameMapper, while the deployment settings that
+// Vercel and existing environment variables depend on are preserved.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { RouterProvider } from "react-router/dom";
 
-const moduleNameMapper = (jestConfig && jestConfig.moduleNameMapper) || {};
+const viteConfig = readFileSync(
+  resolve(process.cwd(), "vite.config.mjs"),
+  "utf8"
+);
 
-test("moduleNameMapper wildcard patterns substitute the captured path", () => {
-  const wildcardMappings = Object.entries(moduleNameMapper).filter(
-    ([pattern]) => pattern.includes(".*")
-  );
-
-  const withoutSubstitution = wildcardMappings
-    .filter(([, target]) => !target.includes("$1"))
-    .map(([pattern, target]) => `${pattern} -> ${target}`);
-
-  expect(withoutSubstitution).toEqual([]);
+test("Vite replaces moduleNameMapper and preserves deployment settings", () => {
+  expect(RouterProvider).toBeDefined();
+  expect(viteConfig).toContain('envPrefix: ["VITE_", "REACT_APP_"]');
+  expect(viteConfig).toContain('outDir: "build"');
 });
