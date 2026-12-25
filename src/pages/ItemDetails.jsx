@@ -94,7 +94,7 @@ const ItemDetails = () => {
                       <div className="item_info_counts">
                         <div className="item_info_views">
                           <i className="fa fa-eye"></i>
-                          {item?.views}
+                          {item?.views ?? 0}
                         </div>
                         <div className="item_info_like">
                           <i className="fa fa-heart"></i>
@@ -132,7 +132,7 @@ const ItemDetails = () => {
                             </div>
                             <div className="author_list_info">
                               <Link to={`/author?authorId=${item?.creatorId}`}>
-                                {item?.creatorName}
+                                {item?.creatorName ?? "Unknown"}
                               </Link>
                             </div>
                           </div>
@@ -141,7 +141,7 @@ const ItemDetails = () => {
                         <h6>Price</h6>
                         <div className="nft-item-price">
                           <img src={EthImage} alt="" />
-                          <span>{item?.price}</span>
+                          <span>{item?.price ?? "Price not set"}</span>
                         </div>
                       </div>
                     </>
