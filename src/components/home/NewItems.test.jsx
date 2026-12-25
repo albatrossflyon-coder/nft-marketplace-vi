@@ -19,8 +19,7 @@ vi.mock("react-alice-carousel", async () => {
   };
 });
 
-const API_URL =
-  "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems";
+const API_URL = "https://new-items.example.test/api";
 
 const makeItem = (overrides = {}) => ({
   id: "nft-1",
@@ -45,11 +44,13 @@ const renderNewItems = () =>
 
 beforeEach(() => {
   axios.get.mockReset();
+  vi.stubEnv("VITE_NEW_ITEMS_API_URL", API_URL);
 });
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.unstubAllEnvs();
 });
 
 test("normal: an item from the API renders its links, price, likes and countdown", async () => {

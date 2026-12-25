@@ -17,8 +17,9 @@ const NewItems = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const newItemsApiUrl = import.meta.env.VITE_NEW_ITEMS_API_URL;
     axios
-      .get("https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems")
+      .get(newItemsApiUrl)
       .then((res) => {
         setItems(res.data);
         setLoading(false);
