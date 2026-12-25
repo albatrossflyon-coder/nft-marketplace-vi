@@ -22,7 +22,7 @@ const TopSellers = () => {
     axios
       .get("https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers")
       .then((res) => {
-        setSellers(res.data);
+        setSellers(Array.isArray(res.data) ? res.data : []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
