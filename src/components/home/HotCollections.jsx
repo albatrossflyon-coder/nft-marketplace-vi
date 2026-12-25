@@ -63,7 +63,7 @@ const HotCollections = () => {
     axios
       .get("https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections")
       .then((res) => {
-        setCollections(res.data);
+        setCollections(Array.isArray(res.data) ? res.data : []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
