@@ -25,6 +25,7 @@ const Author = () => {
   }, [authorId]);
 
   const handleFollow = () => setFollowed((prev) => !prev);
+  const followerCount = Number(author?.followers) || 0;
 
   return (
     <div id="wrapper">
@@ -93,7 +94,7 @@ const Author = () => {
                       ) : (
                         <>
                           <div className="profile_follower">
-                            {followed ? author?.followers + 1 : author?.followers} followers
+                            {followed ? followerCount + 1 : followerCount} followers
                           </div>
                           <button onClick={handleFollow} className="btn-main">
                             {followed ? "Unfollow" : "Follow"}
