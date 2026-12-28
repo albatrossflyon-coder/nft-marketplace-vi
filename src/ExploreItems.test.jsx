@@ -8,7 +8,7 @@ vi.mock("axios", () => ({
 }));
 
 import React from "react";
-import { render, waitFor, cleanup } from "@testing-library/react";
+import { render, waitFor, cleanup, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import axios from "axios";
 import ExploreItems from "./components/explore/ExploreItems";
@@ -52,5 +52,17 @@ describe("ExploreItems error handling (card 2098)", () => {
     });
     const { getByText } = renderItems();
     await waitFor(() => expect(getByText("Real Item")).not.toBeNull());
+  });
+
+  it("does not leave the old filter's items up when the next filter fails", async () => {
+    axios.get.mockResolvedValueOnce({
+      data: [{ id: 1, title: "Real Item", price: "1", likes: 0 }],
+    });
+    const { getByText, queryByText, getByRole } = renderItems();
+    await waitFor(() => expect(getByText("Real Item")).not.toBeNull());
+    axios.get.mockRejectedValueOnce(new Error("Network error"));
+    fireEvent.change(getByRole("combobox"), { target: { value: "price_low_to_high" } });
+    await waitFor(() => expect(getByText(/could not load/i)).not.toBeNull());
+    expect(queryByText("Real Item")).toBeNull();
   });
 });

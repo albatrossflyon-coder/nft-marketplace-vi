@@ -69,7 +69,7 @@ const ExploreItems = () => {
         setVisible(8);
         setLoading(false);
       })
-      .catch(() => { setError("Could not load items"); setLoading(false); });
+      .catch(() => { setAllItems([]); setError("Could not load items"); setLoading(false); });
   }, [filter]);
 
   const items = Array.isArray(allItems) ? allItems : [];
