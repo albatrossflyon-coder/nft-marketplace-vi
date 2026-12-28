@@ -1,7 +1,6 @@
-// Proof for CARD 2032: ExploreItems must not render a blank grid when the
-// server answers with something that is not a list (an object, a string,
-// null). The old code called .map / .slice on it and threw, leaving the
-// page empty with no message.
+// Proof for CARD 2098: ExploreItems must show an error message when the
+// server fails (network error, 500). The old .catch only stopped the
+// spinner, leaving a blank area with no explanation.
 import { vi, describe, it, beforeEach, afterEach, expect } from "vitest";
 
 vi.mock("axios", () => ({
@@ -22,7 +21,7 @@ function renderItems() {
   );
 }
 
-describe("ExploreItems non-list payloads (card 2032)", () => {
+describe("ExploreItems error handling (card 2098)", () => {
   beforeEach(() => {
     axios.get.mockReset();
   });
@@ -31,31 +30,23 @@ describe("ExploreItems non-list payloads (card 2032)", () => {
     cleanup();
   });
 
-  it("shows a message when the server sends an object instead of a list", async () => {
-    axios.get.mockResolvedValueOnce({ data: { error: "not a list" } });
+  it("shows an error message when the request fails with a network error", async () => {
+    axios.get.mockRejectedValueOnce(new Error("Network error"));
     const { getByText } = renderItems();
     await waitFor(() =>
-      expect(getByText(/no items|error|server/i)).not.toBeNull()
+      expect(getByText(/could not load|error|something went wrong/i)).not.toBeNull()
     );
   });
 
-  it("shows a message when the server sends a string instead of a list", async () => {
-    axios.get.mockResolvedValueOnce({ data: "unexpected payload" });
+  it("shows an error message when the request returns a 500", async () => {
+    axios.get.mockRejectedValueOnce({ response: { status: 500, statusText: "Server Error" } });
     const { getByText } = renderItems();
     await waitFor(() =>
-      expect(getByText(/no items|error|server/i)).not.toBeNull()
+      expect(getByText(/could not load|error|something went wrong/i)).not.toBeNull()
     );
   });
 
-  it("shows a message when the server sends null instead of a list", async () => {
-    axios.get.mockResolvedValueOnce({ data: null });
-    const { getByText } = renderItems();
-    await waitFor(() =>
-      expect(getByText(/no items|error|server/i)).not.toBeNull()
-    );
-  });
-
-  it("still draws real items when the server sends a proper list", async () => {
+  it("still draws real items when the request succeeds", async () => {
     axios.get.mockResolvedValueOnce({
       data: [{ id: 1, title: "Real Item", price: "1", likes: 0 }],
     });

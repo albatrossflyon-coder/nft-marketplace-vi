@@ -53,9 +53,11 @@ const ExploreItems = () => {
   const [visible, setVisible] = useState(8);
   const [filter, setFilter] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setLoading(true);
+    setError("");
     const url = filter
       ? `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filter}`
       : `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore`;
@@ -67,7 +69,7 @@ const ExploreItems = () => {
         setVisible(8);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => { setError("Could not load items"); setLoading(false); });
   }, [filter]);
 
   const items = Array.isArray(allItems) ? allItems : [];
@@ -152,7 +154,7 @@ const ExploreItems = () => {
           ))
         ) : (
           <div className="col-md-12 text-center">
-            <p>No items to show right now. Please try again later.</p>
+            <p>{error || "No items to show right now. Please try again later."}</p>
           </div>
         ))}
 
