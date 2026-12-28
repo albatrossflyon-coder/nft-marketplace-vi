@@ -63,14 +63,15 @@ const ExploreItems = () => {
     axios
       .get(url)
       .then((res) => {
-        setAllItems(res.data);
+        setAllItems(Array.isArray(res.data) ? res.data : []);
         setVisible(8);
         setLoading(false);
       })
       .catch(() => setLoading(false));
   }, [filter]);
 
-  const displayed = allItems.slice(0, visible);
+  const items = Array.isArray(allItems) ? allItems : [];
+  const displayed = items.slice(0, visible);
 
   return (
     <>
@@ -87,9 +88,12 @@ const ExploreItems = () => {
         </select>
       </div>
 
-      {loading
-        ? new Array(8).fill(0).map((_, i) => <SkeletonCard key={i} />)
-        : displayed.map((item) => (
+      {loading &&
+        new Array(8).fill(0).map((_, i) => <SkeletonCard key={i} />)}
+
+      {!loading &&
+        (displayed.length > 0 ? (
+          displayed.map((item) => (
             <div
               key={item.id}
               className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -145,9 +149,14 @@ const ExploreItems = () => {
                 </div>
               </div>
             </div>
-          ))}
+          ))
+        ) : (
+          <div className="col-md-12 text-center">
+            <p>No items to show right now. Please try again later.</p>
+          </div>
+        ))}
 
-      {!loading && visible < allItems.length && (
+      {!loading && visible < items.length && (
         <div className="col-md-12 text-center">
           <button
             onClick={() => setVisible((prev) => prev + 4)}
